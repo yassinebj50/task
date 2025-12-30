@@ -1,8 +1,8 @@
 # Task Master - Premium Angular Todo App
 
-Task Master is a modern, high-performance To-Do application built with **Angular 19**. It features a stunning **glassmorphic UI**, vibrant gradients, and a seamless user experience powered by **SweetAlert2** and a **JSON-Server** mock backend.
+Task Master is a modern, high-performance To-Do application built with **Angular 17**. It features a stunning **glassmorphic UI**, vibrant gradients, and a seamless user experience powered by **SweetAlert2** and a **JSON-Server** mock backend.
 
-![Task Master UI](src/assets/screenshots/hero-ui.png)
+![Task Master Dashboard](src/assets/screenshots/dashboard.png)
 
 ## ✨ Features
 
@@ -12,7 +12,30 @@ Task Master is a modern, high-performance To-Do application built with **Angular
 - **Live Search**: Instantly filter your tasks by typing in the search bar.
 - **Responsive Layout**: Designed to look great on both desktop and mobile devices.
 
-## 🚀 Installation & Setup
+## � Screenshots
+
+| Dashboard View | Edit Task Modal |
+|:---:|:---:|
+| ![Dashboard](src/assets/screenshots/dashboard.png) | ![Edit Modal](src/assets/screenshots/edit-modal.png) |
+
+| Delete Confirmation | Empty State |
+|:---:|:---:|
+| ![Delete Confirm](src/assets/screenshots/delete-confirm.png) | ![Empty State](src/assets/screenshots/empty-state.png) |
+
+## 🛠️ Built With
+
+These are the main packages and versions used in this project:
+
+| Package | Version |
+|:---|:---|
+| **Angular (Core/CLI)** | `^17.3.0` |
+| **Bootstrap** | `^5.3.8` |
+| **SweetAlert2** | `^11.26.17` |
+| **JSON Server** | `^1.0.0-beta.3` |
+| **RxJS** | `~7.8.0` |
+| **TypeScript** | `~5.4.2` |
+
+## �🚀 Installation & Setup
 
 Follow these steps to get your local development environment running:
 
@@ -59,25 +82,5 @@ _Navigate to [http://localhost:4200](http://localhost:4200) to see the app._
 ### Backend (db.json)
 The application uses a `db.json` file as a mock database. The `json-server` utility creates a RESTful API from this file, allowing the Angular service to perform full CRUD (Create, Read, Update, Delete) operations.
 
-**Structure:**
-```json
-{
-  "tasks": [
-    {
-      "id": "1",
-      "task": "Task description",
-      "complete": false
-    }
-  ]
-}
-```
-
-### Core Technologies
-- **Frontend**: Angular 19+
-- **Styling**: Vanilla CSS (Custom Glassmorphism)
-- **Icons**: Bootstrap Icons
-- **Notifications**: SweetAlert2
-- **Mock DB**: JSON-Server
-
 ---
-*Created with ❤️ by [Yassine Boujnah](https://github.com/yassinebj50)*
+*Created with ❤️ by [Yassine Bouj](https://github.com/yassinebj50)*
