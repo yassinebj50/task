@@ -1,0 +1,103 @@
+<div class="main-container">
+  <div class="todo-header">
+    <img [src]="imageUrl" alt="todo logo" class="todo-image" width="100" height="100" />
+    <h1>Task</h1>
+  </div>
+
+  <div class="glass-card">
+    <!-- Quick Add Section -->
+    <div class="input-section">
+      <div class="input-container">
+        <i class="bi bi-plus-circle-dotted me-3 opacity-50"></i>
+        <input type="text" class="custom-input" placeholder="What's your next task?" [(ngModel)]="newtask"
+          (keyup.enter)="addtask()" />
+      </div>
+      <button class="btn-add" (click)="addtask()">
+        <span>Add Task</span>
+      </button>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-container">
+      <i class="bi bi-search ms-2"></i>
+      <input type="text" class="custom-input" placeholder="Search tasks..." [(ngModel)]="searchTerm"
+        (input)="filtertask()" />
+    </div>
+
+    <!-- Tasks List -->
+    <div class="table-container">
+      <table class="table-glass">
+        <thead>
+          <tr>
+            <th class="text-start">Task Details</th>
+            <th class="text-center">Status</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of filteredtaskData; let i = index" class="todo-item">
+            <td class="text-start">
+              <span class="task-text" [class.completed-text]="l.complete">{{ l.task }}</span>
+            </td>
+            <td class="text-center">
+              <button class="status-btn" [class.status-pending]="!l.complete" [class.status-completed]="l.complete"
+                (click)="toggleTask(l)">
+                {{ l.complete ? 'Completed' : 'Active' }}
+              </button>
+            </td>
+            <td class="text-center">
+              <div class="action-btns">
+                <button class="icon-btn btn-edit" (click)="onEdit(l)" data-bs-toggle="modal" data-bs-target="#editModal"
+                  title="Edit Task">
+                  <i class="bi bi-pencil-fill"></i>
+                </button>
+                <button class="icon-btn btn-delete" (click)="removetask(l.id)" title="Remove Task">
+                  <i class="bi bi-trash3-fill"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredtaskData.length === 0" class="text-center py-5 opacity-50">
+        <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+        <p>No tasks found. Try adding a new one or changing your search.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div class="modal fade" id="editModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title fw-bold">Update Task</h4>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="formValue">
+            <div class="mb-4">
+              <label class="form-label d-block mb-2 opacity-75">Description</label>
+              <div class="input-container">
+                <input type="text" class="custom-input" formControlName="task" />
+              </div>
+            </div>
+            <div class="form-check custom-checkbox">
+              <input type="checkbox" class="form-check-input" formControlName="complete" id="checkDone" />
+              <label class="form-check-label ms-2 opacity-75" for="checkDone">Mark as complete</label>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-link text-white text-decoration-none px-4 opacity-50"
+            data-bs-dismiss="modal">Discard</button>
+          <button type="button" (click)="updateProduitDetails()" class="btn-add py-3 px-5" data-bs-dismiss="modal">
+            Apply Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
